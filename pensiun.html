@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Perencana Dana Pensiun · Kelak</title>
+<meta content="Hitung target dana pensiun, setoran bulanan ideal, dan proyeksi saldo sampai usia pensiun." name="description"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="js/script.js"></script>
+</head>
+<body data-page="pensiun">
+<a class="skip-link" href="#konten">Lompat ke konten</a>
+<header class="site-header">
+<div class="container nav-bar">
+<a aria-label="Kelak, ke beranda" class="brand" href="index.html"><img alt="" src="assets/mascot.svg"/><span>Kelak</span></a>
+<nav aria-label="Navigasi utama">
+<ul class="nav-menu" id="nav-menu">
+<li><a href="index.html">Beranda</a></li>
+<li><a aria-current="page" href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<div class="nav-tools">
+<button aria-label="Ganti tema terang atau gelap" aria-pressed="false" class="icon-btn" id="theme-toggle" type="button">🌙</button>
+<button aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu" class="icon-btn nav-toggle" id="nav-toggle" type="button">☰</button>
+</div>
+</div>
+</header>
+<main id="konten">
+<section class="page-title">
+<div class="container">
+<span class="eyebrow">🧓 Fitur utama</span>
+<h1>Perencana <span class="hl">dana pensiun</span></h1>
+<p>Isi data dirimu, lalu lihat berapa dana yang kamu butuhkan, berapa yang bakal terkumpul, dan berapa setoran bulanan yang pas. Semua dihitung otomatis dengan bunga majemuk dan inflasi.</p>
+</div>
+</section>
+<section aria-label="Kalkulator pensiun" class="section section-top-small">
+<div class="container split s-6040">
+<div class="card lav">
+<h2 class="heading-medium">Data kamu 📝</h2>
+<form class="form" id="pension-form" novalidate="">
+<div class="form-grid">
+<div class="field">
+<label for="p-usia">Usia sekarang</label>
+<div class="input-wrap has-suffix"><input class="input" id="p-usia" inputmode="numeric" name="usia" placeholder="20" type="number"/><span class="suffix">th</span></div>
+<p class="error-msg" data-error-for="p-usia"></p>
+</div>
+<div class="field">
+<label for="p-pensiun">Usia pensiun</label>
+<div class="input-wrap has-suffix"><input class="input" id="p-pensiun" inputmode="numeric" name="pensiun" type="number" value="58"/><span class="suffix">th</span></div>
+<p class="error-msg" data-error-for="p-pensiun"></p>
+</div>
+<div class="field">
+<label for="p-harapan">Harapan hidup</label>
+<div class="input-wrap has-suffix"><input class="input" id="p-harapan" inputmode="numeric" name="harapan" type="number" value="80"/><span class="suffix">th</span></div>
+<p class="error-msg" data-error-for="p-harapan"></p>
+</div>
+</div>
+<div class="field">
+<label for="p-biaya">Pengeluaran bulanan (harga hari ini)</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="p-biaya" inputmode="numeric" name="biaya" placeholder="3.000.000" type="text"/></div>
+<span class="hint">Perkiraan biaya hidup yang mau kamu jaga saat pensiun.</span>
+<p class="error-msg" data-error-for="p-biaya"></p>
+</div>
+<div class="form-grid">
+<div class="field">
+<label for="p-saldo">Saldo awal</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="p-saldo" inputmode="numeric" name="saldo" type="text" value="0"/></div>
+<p class="error-msg" data-error-for="p-saldo"></p>
+</div>
+<div class="field">
+<label for="p-setoran">Setoran per bulan</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="p-setoran" inputmode="numeric" name="setoran" placeholder="500.000" type="text"/></div>
+<p class="error-msg" data-error-for="p-setoran"></p>
+</div>
+</div>
+<div class="form-grid">
+<div class="field">
+<label for="p-inflasi">Inflasi / tahun</label>
+<div class="input-wrap has-suffix"><input class="input" id="p-inflasi" name="inflasi" step="0.1" type="number" value="4"/><span class="suffix">%</span></div>
+<p class="error-msg" data-error-for="p-inflasi"></p>
+</div>
+<div class="field">
+<label for="p-rpra">Return sebelum pensiun</label>
+<div class="input-wrap has-suffix"><input class="input" id="p-rpra" name="rpra" step="0.1" type="number" value="7"/><span class="suffix">%</span></div>
+<p class="error-msg" data-error-for="p-rpra"></p>
+</div>
+<div class="field">
+<label for="p-rpas">Return saat pensiun</label>
+<div class="input-wrap has-suffix"><input class="input" id="p-rpas" name="rpas" step="0.1" type="number" value="5"/><span class="suffix">%</span></div>
+<p class="error-msg" data-error-for="p-rpas"></p>
+</div>
+</div>
+<div class="row">
+<button class="btn" type="submit">Hitung rencana ✨</button>
+<button class="btn ghost" id="pension-reset" type="reset">Reset</button>
+</div>
+</form>
+</div>
+<div class="grid gap-large">
+<section aria-labelledby="hasil-judul" aria-live="polite" class="card" id="pension-result">
+<div class="empty" id="pension-empty">
+<img alt="" height="140" src="assets/mascot.svg" width="140"/>
+<h2 class="heading-small" id="hasil-judul">Belum ada hitungan</h2>
+<p class="muted">Isi formulir data, lalu tekan <strong>Hitung rencana</strong>.</p>
+</div>
+<div class="hidden" id="pension-output">
+<div class="result-hero">
+<span class="chip" id="pension-status">Status</span>
+<p class="muted result-caption-spacing">Dana yang kamu butuhkan saat pensiun</p>
+<p class="big" id="out-need">Rp 0</p>
+<p class="muted" id="out-mood"></p>
+</div>
+<div aria-label="Kecukupan dana" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress" id="out-progress-wrap" role="progressbar"><div class="progress-bar" id="out-progress"></div></div>
+<p class="muted result-value-spacing" id="out-progress-text">0% terpenuhi</p>
+<div class="grid grid-4">
+<article class="card sky stat"><p class="stat-label">Proyeksi saldo kamu</p><p class="stat-value" id="out-final">-</p><p class="stat-note">dengan setoran saat ini</p></article>
+<article class="card peach stat"><p class="stat-label">Selisih (kurang/lebih)</p><p class="stat-value" id="out-gap">-</p><p class="stat-note" id="out-gap-note"></p></article>
+<article class="card mint stat"><p class="stat-label">Setoran ideal / bulan</p><p class="stat-value" id="out-pmt">-</p><p class="stat-note" id="out-pmt-note"></p></article>
+<article class="card pink stat"><p class="stat-label">Dana cukup sampai</p><p class="stat-value" id="out-last">-</p><p class="stat-note" id="out-last-note"></p></article>
+</div>
+<p class="muted margin-top-large" id="out-expense"></p>
+</div>
+</section>
+<section aria-labelledby="grafik-judul" class="card hidden" id="pension-chart-card">
+<h2 class="heading-small" id="grafik-judul">Pertumbuhan saldo 📈</h2>
+<div aria-label="Grafik proyeksi saldo dibandingkan target dana pensiun" class="chart" id="pension-chart" role="img"></div>
+<ul class="legend" id="pension-legend"></ul>
+</section>
+<section aria-labelledby="simpan-judul" class="card mint hidden" id="save-card">
+<h2 class="heading-small" id="simpan-judul">Simpan rencana ini 💾</h2>
+<form class="form" id="save-form" novalidate="">
+<div class="field">
+<label for="s-nama">Nama rencana</label>
+<input class="input" id="s-nama" maxlength="40" name="nama" placeholder="contoh: Pensiun santai usia 55" type="text"/>
+<p class="error-msg" data-error-for="s-nama"></p>
+</div>
+<button class="btn" type="submit">Simpan ke browser</button>
+</form>
+</section>
+</div>
+</div>
+</section>
+<section aria-labelledby="tersimpan-judul" class="section section-compact">
+<div class="container">
+<div class="row between margin-bottom-medium">
+<h2 class="no-margin" id="tersimpan-judul">Rencana tersimpan 🗃️</h2>
+<button class="btn danger small hidden" id="plans-clear" type="button">Hapus semua</button>
+</div>
+<ul class="saved-list" id="plans-list"></ul>
+<div class="empty card" id="plans-empty"><img alt="" height="120" src="assets/mascot.svg" width="120"/><p class="no-margin">Belum ada rencana yang disimpan.</p></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<section aria-labelledby="f1">
+<h3 id="f1">Kelak 🌱</h3>
+<p class="muted">Teman nabung, investasi, dan nyiapin dana pensiun buat mahasiswa &amp; pekerja muda.</p>
+</section>
+<nav aria-label="Navigasi footer">
+<h3>Jelajah</h3>
+<ul>
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<section aria-labelledby="f3">
+<h3 id="f3">Info proyek</h3>
+<p class="muted">Proyek Akhir Pemrograman Website · Statistika · Kelompok 5. Dibuat dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+</section>
+</div>
+<p class="footer-note">⚠️ Semua angka di Kelak adalah simulasi edukatif berbasis asumsi, bukan nasihat keuangan atau jaminan hasil. Data kamu tersimpan hanya di browser (localStorage).</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast-wrap" id="toast-wrap" role="status"></div>
+</body>
+</html>

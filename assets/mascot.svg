@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="t">
+  <title id="t">Kela, maskot Kelak</title>
+  <ellipse cx="160" cy="288" rx="95" ry="14" fill="#2D2A4A" opacity=".12"/>
+  <!-- tunas -->
+  <path d="M160 58 C160 40 160 34 160 28" stroke="#2D2A4A" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M160 36 C140 14 112 22 114 46 C138 52 154 48 160 36Z" fill="#B9F3E4" stroke="#2D2A4A" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M160 36 C180 10 210 18 208 44 C184 52 166 48 160 36Z" fill="#B9F3E4" stroke="#2D2A4A" stroke-width="6" stroke-linejoin="round"/>
+  <!-- badan -->
+  <path d="M160 56 C96 56 56 108 56 172 C56 238 98 280 160 280 C222 280 264 238 264 172 C264 108 224 56 160 56Z" fill="#CDB9FF" stroke="#2D2A4A" stroke-width="7"/>
+  <path d="M96 110 C110 88 130 78 150 76" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".6"/>
+  <!-- perut -->
+  <ellipse cx="160" cy="224" rx="52" ry="38" fill="#FFF1A8" stroke="#2D2A4A" stroke-width="6"/>
+  <!-- wajah -->
+  <ellipse cx="122" cy="160" rx="10" ry="13" fill="#2D2A4A"/>
+  <ellipse cx="198" cy="160" rx="10" ry="13" fill="#2D2A4A"/>
+  <circle cx="125" cy="155" r="4" fill="#fff"/>
+  <circle cx="201" cy="155" r="4" fill="#fff"/>
+  <ellipse cx="100" cy="188" rx="15" ry="9" fill="#FFC6DD"/>
+  <ellipse cx="220" cy="188" rx="15" ry="9" fill="#FFC6DD"/>
+  <path d="M146 182 Q160 202 174 182" stroke="#2D2A4A" stroke-width="6" stroke-linecap="round" fill="#FF8FB5"/>
+  <!-- koin di perut -->
+  <circle cx="160" cy="224" r="22" fill="#FFD36B" stroke="#2D2A4A" stroke-width="5"/>
+  <text x="160" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#2D2A4A">Rp</text>
+  <!-- tangan -->
+  <path d="M58 188 C34 188 30 218 56 224" fill="#CDB9FF" stroke="#2D2A4A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M262 188 C286 188 290 218 264 224" fill="#CDB9FF" stroke="#2D2A4A" stroke-width="6" stroke-linecap="round"/>
+  <!-- kaki -->
+  <ellipse cx="116" cy="280" rx="26" ry="12" fill="#BFE3FF" stroke="#2D2A4A" stroke-width="6"/>
+  <ellipse cx="204" cy="280" rx="26" ry="12" fill="#BFE3FF" stroke="#2D2A4A" stroke-width="6"/>
+  <!-- kilau -->
+  <path d="M280 70 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#FFF1A8" stroke="#2D2A4A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M34 96 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FFC6DD" stroke="#2D2A4A" stroke-width="3" stroke-linejoin="round"/>
+</svg>

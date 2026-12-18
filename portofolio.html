@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Portofolio Saya · Kelak</title>
+<meta content="Catat aset investasi, lihat alokasi, cari, saring, urutkan, dan ekspor ke CSV." name="description"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="js/script.js"></script>
+</head>
+<body data-page="portofolio">
+<a class="skip-link" href="#konten">Lompat ke konten</a>
+<header class="site-header">
+<div class="container nav-bar">
+<a aria-label="Kelak, ke beranda" class="brand" href="index.html"><img alt="" src="assets/mascot.svg"/><span>Kelak</span></a>
+<nav aria-label="Navigasi utama">
+<ul class="nav-menu" id="nav-menu">
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a aria-current="page" href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<div class="nav-tools">
+<button aria-label="Ganti tema terang atau gelap" aria-pressed="false" class="icon-btn" id="theme-toggle" type="button">🌙</button>
+<button aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu" class="icon-btn nav-toggle" id="nav-toggle" type="button">☰</button>
+</div>
+</div>
+</header>
+<main id="konten">
+<section class="page-title">
+<div class="container">
+<span class="eyebrow">🗂️ Catatan</span>
+<h1>Portofolio <span class="hl pink">saya</span></h1>
+<p>Catat semua aset investasimu di satu tempat. Data tersimpan di browser, jadi tetap ada walau halaman ditutup.</p>
+</div>
+</section>
+<section aria-label="Ringkasan portofolio" class="section section-top-small">
+<div class="container">
+<div class="grid grid-4">
+<article class="card sky stat"><p class="stat-label">Total modal</p><p class="stat-value" id="pf-modal">Rp 0</p></article>
+<article class="card mint stat"><p class="stat-label">Nilai sekarang</p><p class="stat-value" id="pf-nilai">Rp 0</p></article>
+<article class="card peach stat"><p class="stat-label">Untung / rugi</p><p class="stat-value" id="pf-gain">Rp 0</p><p class="stat-note" id="pf-gain-pct">0%</p></article>
+<article class="card pink stat"><p class="stat-label">Jumlah aset</p><p class="stat-value" id="pf-count">0</p></article>
+</div>
+</div>
+</section>
+<section class="section section-compact">
+<div class="container split s-6040">
+<div class="grid gap-large">
+<section aria-labelledby="form-aset-judul" class="card lav">
+<h2 class="heading-medium-compact" id="form-aset-judul"><span id="form-mode">Tambah aset</span> ➕</h2>
+<form class="form" id="asset-form" novalidate="">
+<input id="a-id" name="id" type="hidden"/>
+<div class="field">
+<label for="a-nama">Nama aset</label>
+<input class="input" id="a-nama" maxlength="40" name="nama" placeholder="contoh: Reksa Dana Pasar Uang X" type="text"/>
+<p class="error-msg" data-error-for="a-nama"></p>
+</div>
+<div class="field">
+<label for="a-jenis">Jenis aset</label>
+<select class="input" id="a-jenis" name="jenis">
+<option value="">Pilih jenis…</option>
+<option>Saham</option><option>Reksa Dana</option><option>Obligasi/SBN</option><option>Deposito</option><option>Emas</option><option>Kripto</option><option>Lainnya</option>
+</select>
+<p class="error-msg" data-error-for="a-jenis"></p>
+</div>
+<div class="field">
+<label for="a-modal">Modal (harga beli)</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="a-modal" inputmode="numeric" name="modal" placeholder="1.000.000" type="text"/></div>
+<p class="error-msg" data-error-for="a-modal"></p>
+</div>
+<div class="field">
+<label for="a-nilai">Nilai sekarang</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="a-nilai" inputmode="numeric" name="nilai" placeholder="1.100.000" type="text"/></div>
+<p class="error-msg" data-error-for="a-nilai"></p>
+</div>
+<div class="field">
+<label for="a-tanggal">Tanggal beli</label>
+<input class="input" id="a-tanggal" name="tanggal" type="date"/>
+<p class="error-msg" data-error-for="a-tanggal"></p>
+</div>
+<div class="row">
+<button class="btn" id="asset-submit" type="submit">Simpan aset</button>
+<button class="btn ghost hidden" id="asset-cancel" type="button">Batal edit</button>
+</div>
+</form>
+</section>
+<section aria-labelledby="alokasi-judul" class="card">
+<h2 class="heading-small" id="alokasi-judul">Alokasi aset 🍩</h2>
+<div class="donut-wrap">
+<div aria-label="Donut chart alokasi aset berdasarkan jenis" class="chart donut" id="pf-donut" role="img"></div>
+<ul class="legend flex-column" id="pf-legend"></ul>
+</div>
+</section>
+</div>
+<div class="grid gap-large">
+<section aria-labelledby="daftar-judul" class="card">
+<h2 class="heading-small" id="daftar-judul">Daftar aset</h2>
+<div class="toolbar" role="search">
+<div class="field"><label for="f-cari">Cari nama</label><input class="input" id="f-cari" placeholder="ketik untuk mencari…" type="search"/></div>
+<div class="field"><label for="f-jenis">Jenis</label>
+<select class="input" id="f-jenis"><option value="">Semua jenis</option><option>Saham</option><option>Reksa Dana</option><option>Obligasi/SBN</option><option>Deposito</option><option>Emas</option><option>Kripto</option><option>Lainnya</option></select>
+</div>
+<div class="field"><label for="f-urut">Urutkan</label>
+<select class="input" id="f-urut"><option value="baru">Terbaru</option><option value="nilai">Nilai terbesar</option><option value="gain">Untung terbesar</option><option value="nama">Nama A–Z</option></select>
+</div>
+</div>
+<div class="row margin-top-large">
+<button class="btn small mint" id="pf-sample" type="button">✨ Isi data contoh</button>
+<button class="btn small butter" id="pf-export" type="button">⬇️ Ekspor CSV</button>
+<button class="btn small danger" id="pf-clear" type="button">🗑️ Hapus semua</button>
+</div>
+</section>
+<ul aria-live="polite" class="asset-list" id="asset-list"></ul>
+<div class="card empty" id="asset-empty"><img alt="" height="140" src="assets/mascot.svg" width="140"/><h3>Portofolio masih kosong</h3><p class="muted">Tambah aset pertamamu, atau klik <strong>Isi data contoh</strong> untuk mencoba.</p></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<section aria-labelledby="f1">
+<h3 id="f1">Kelak 🌱</h3>
+<p class="muted">Teman nabung, investasi, dan nyiapin dana pensiun buat mahasiswa &amp; pekerja muda.</p>
+</section>
+<nav aria-label="Navigasi footer">
+<h3>Jelajah</h3>
+<ul>
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<section aria-labelledby="f3">
+<h3 id="f3">Info proyek</h3>
+<p class="muted">Proyek Akhir Pemrograman Website · Statistika · Kelompok 5. Dibuat dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+</section>
+</div>
+<p class="footer-note">⚠️ Semua angka di Kelak adalah simulasi edukatif berbasis asumsi, bukan nasihat keuangan atau jaminan hasil. Data kamu tersimpan hanya di browser (localStorage).</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast-wrap" id="toast-wrap" role="status"></div>
+</body>
+</html>

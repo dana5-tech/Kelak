@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tentang Kami · Kelak</title>
+<meta content="Tentang tim Kelompok 5, teknologi, dan cara kerja Kelak." name="description"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="js/script.js"></script>
+</head>
+<body data-page="tentang">
+<a class="skip-link" href="#konten">Lompat ke konten</a>
+<header class="site-header">
+<div class="container nav-bar">
+<a aria-label="Kelak, ke beranda" class="brand" href="index.html"><img alt="" src="assets/mascot.svg"/><span>Kelak</span></a>
+<nav aria-label="Navigasi utama">
+<ul class="nav-menu" id="nav-menu">
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a aria-current="page" href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<div class="nav-tools">
+<button aria-label="Ganti tema terang atau gelap" aria-pressed="false" class="icon-btn" id="theme-toggle" type="button">🌙</button>
+<button aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu" class="icon-btn nav-toggle" id="nav-toggle" type="button">☰</button>
+</div>
+</div>
+</header>
+<main id="konten">
+<section class="page-title">
+<div class="container">
+<span class="eyebrow">💜 Tentang</span>
+<h1>Kenalan sama <span class="hl">Kelak</span></h1>
+<p>Kelak dibuat supaya mahasiswa dan pekerja muda gampang mulai peduli sama masa depan finansialnya, tanpa istilah ribet dan tanpa harus daftar akun.</p>
+</div>
+</section>
+<section aria-labelledby="misi-judul" class="section section-top-small">
+<div class="container split s-5050">
+<article class="card lav reveal">
+<h2 class="heading-large" id="misi-judul">Kenapa Kelak?</h2>
+<p>Banyak anak muda merasa pensiun itu masih jauh. Padahal, makin awal mulai, makin ringan setorannya berkat <strong>bunga majemuk</strong>. Kelak menghitungnya dengan jelas, divisualisasikan, dan dibungkus tampilan yang enak dilihat.</p>
+<ul>
+<li>Data tersimpan di <code>localStorage</code>, privat dan tanpa server.</li>
+<li>Tanpa framework: murni HTML5, CSS3, Vanilla JS.</li>
+<li>Responsif untuk desktop, tablet, dan mobile.</li>
+</ul>
+</article>
+<article class="card mint reveal">
+<h2 class="heading-large">Sentuhan statistika 📊</h2>
+<p>Karena kami anak Statistika, simulasi investasi memakai <strong>Monte Carlo</strong>: return bulanan diacak dari distribusi log-normal (dengan transformasi Box–Muller), lalu dirangkum dengan <strong>persentil</strong> P10, P50, dan P90 beserta peluang mencapai target.</p>
+<p class="no-margin">Hasilnya berupa rentang kemungkinan, bukan satu angka yang sok pasti.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="tim-judul" class="section section-compact">
+<div class="container">
+<div class="section-head reveal"><h2 id="tim-judul">Tim <span class="hl pink">Kelompok 5</span></h2><p>Mahasiswa Program Studi Statistika, semester 3.</p></div>
+<div class="team-grid" id="team-grid"></div>
+</div>
+</section>
+<section aria-labelledby="alur-judul" class="section section-compact">
+<div class="container">
+<div class="section-head reveal"><h2 id="alur-judul">Cara pakai <span class="hl mint">Kelak</span></h2></div>
+<ol class="grid grid-4 list-reset">
+<li class="card peach hover reveal"><h3>1. Kenali dirimu</h3><p class="no-margin">Ikut kuis profil risiko di halaman Belajar.</p></li>
+<li class="card sky hover reveal"><h3>2. Hitung target</h3><p class="no-margin">Pakai Perencana Dana Pensiun, lalu simpan rencananya.</p></li>
+<li class="card mint hover reveal"><h3>3. Uji skenario</h3><p class="no-margin">Bandingkan instrumen &amp; jalankan Monte Carlo.</p></li>
+<li class="card pink hover reveal"><h3>4. Pantau</h3><p class="no-margin">Catat aset di Portofolio dan lihat alokasinya.</p></li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="saran-judul" class="section section-compact">
+<div class="container split s-5050">
+<div class="card butter reveal">
+<h2 class="heading-large" id="saran-judul">Kirim saran 💌</h2>
+<form class="form" id="feedback-form" novalidate="">
+<div class="field"><label for="k-nama">Nama</label><input class="input" id="k-nama" maxlength="40" name="nama" placeholder="Nama kamu" type="text"/><p class="error-msg" data-error-for="k-nama"></p></div>
+<div class="field"><label for="k-email">Email</label><input class="input" id="k-email" name="email" placeholder="kamu@email.com" type="email"/><p class="error-msg" data-error-for="k-email"></p></div>
+<div class="field"><label for="k-pesan">Pesan</label><textarea class="input" id="k-pesan" maxlength="300" name="pesan" placeholder="Fitur apa yang kamu mau?"></textarea><p class="error-msg" data-error-for="k-pesan"></p></div>
+<button class="btn pink" type="submit">Kirim 🚀</button>
+</form>
+</div>
+<div>
+<h2 class="heading-large">Saran masuk 📬</h2>
+<ul class="saved-list" id="feedback-list"></ul>
+<p class="muted" id="feedback-empty">Belum ada saran. Jadi yang pertama!</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<section aria-labelledby="f1">
+<h3 id="f1">Kelak 🌱</h3>
+<p class="muted">Teman nabung, investasi, dan nyiapin dana pensiun buat mahasiswa &amp; pekerja muda.</p>
+</section>
+<nav aria-label="Navigasi footer">
+<h3>Jelajah</h3>
+<ul>
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<section aria-labelledby="f3">
+<h3 id="f3">Info proyek</h3>
+<p class="muted">Proyek Akhir Pemrograman Website · Statistika · Kelompok 5. Dibuat dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+</section>
+</div>
+<p class="footer-note">⚠️ Semua angka di Kelak adalah simulasi edukatif berbasis asumsi, bukan nasihat keuangan atau jaminan hasil. Data kamu tersimpan hanya di browser (localStorage).</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast-wrap" id="toast-wrap" role="status"></div>
+</body>
+</html>

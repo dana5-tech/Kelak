@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Simulasi Investasi · Kelak</title>
+<meta content="Bandingkan pertumbuhan 6 instrumen investasi dan jalankan simulasi Monte Carlo." name="description"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="js/script.js"></script>
+</head>
+<body data-page="investasi">
+<a class="skip-link" href="#konten">Lompat ke konten</a>
+<header class="site-header">
+<div class="container nav-bar">
+<a aria-label="Kelak, ke beranda" class="brand" href="index.html"><img alt="" src="assets/mascot.svg"/><span>Kelak</span></a>
+<nav aria-label="Navigasi utama">
+<ul class="nav-menu" id="nav-menu">
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a aria-current="page" href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<div class="nav-tools">
+<button aria-label="Ganti tema terang atau gelap" aria-pressed="false" class="icon-btn" id="theme-toggle" type="button">🌙</button>
+<button aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu" class="icon-btn nav-toggle" id="nav-toggle" type="button">☰</button>
+</div>
+</div>
+</header>
+<main id="konten">
+<section class="page-title">
+<div class="container">
+<span class="eyebrow">📈 Simulasi</span>
+<h1>Simulasi <span class="hl mint">investasi</span></h1>
+<p>Lihat bagaimana uangmu tumbuh di tiap instrumen, lalu jalankan <strong>Monte Carlo</strong> untuk melihat rentang kemungkinan hasil, bukan cuma satu angka pasti. Statistika banget, kan? 🎲</p>
+</div>
+</section>
+<section aria-label="Simulasi" class="section section-top-small">
+<div class="container split s-6040">
+<div class="card mint">
+<h2 class="heading-medium">Atur skenario ⚙️</h2>
+<form class="form" id="invest-form" novalidate="">
+<div class="field">
+<label for="i-modal">Modal awal</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="i-modal" inputmode="numeric" name="modal" type="text" value="1.000.000"/></div>
+<p class="error-msg" data-error-for="i-modal"></p>
+</div>
+<div class="field">
+<label for="i-setoran">Investasi rutin per bulan</label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="i-setoran" inputmode="numeric" name="setoran" type="text" value="500.000"/></div>
+<p class="error-msg" data-error-for="i-setoran"></p>
+</div>
+<div class="form-grid">
+<div class="field">
+<label for="i-tahun">Durasi</label>
+<div class="input-wrap has-suffix"><input class="input" id="i-tahun" max="40" min="1" name="tahun" type="number" value="15"/><span class="suffix">th</span></div>
+<p class="error-msg" data-error-for="i-tahun"></p>
+</div>
+<div class="field">
+<label for="i-inflasi">Inflasi / tahun</label>
+<div class="input-wrap has-suffix"><input class="input" id="i-inflasi" name="inflasi" step="0.1" type="number" value="4"/><span class="suffix">%</span></div>
+<p class="error-msg" data-error-for="i-inflasi"></p>
+</div>
+</div>
+<div class="field">
+<label for="i-instrumen">Instrumen untuk Monte Carlo</label>
+<select class="input" id="i-instrumen" name="instrumen"></select>
+</div>
+<div class="field">
+<label for="i-target">Target dana <span class="muted">(opsional)</span></label>
+<div class="input-wrap has-prefix"><span class="prefix">Rp</span><input class="input" data-rupiah="" id="i-target" inputmode="numeric" name="target" placeholder="500.000.000" type="text"/></div>
+<span class="hint">Diisi untuk tau peluang mencapainya.</span>
+<p class="error-msg" data-error-for="i-target"></p>
+</div>
+<label class="switch"><input id="i-real" name="real" type="checkbox"/> Tampilkan nilai riil (sudah dikurangi inflasi)</label>
+<button class="btn" type="submit">Jalankan simulasi 🚀</button>
+</form>
+</div>
+<div class="grid gap-large">
+<section aria-labelledby="bandingkan-judul" aria-live="polite" class="card">
+<h2 class="heading-small" id="bandingkan-judul">Perbandingan instrumen 🌈</h2>
+<p class="muted" id="compare-note">Tekan <strong>Jalankan simulasi</strong> untuk melihat hasilnya.</p>
+<div aria-label="Grafik perbandingan pertumbuhan dana pada enam instrumen" class="chart" id="compare-chart" role="img"></div>
+<ul class="legend" id="compare-legend"></ul>
+<div class="table-scroll hidden" id="rank-wrap">
+<table class="rank-table">
+<caption class="sr-only">Peringkat nilai akhir setiap instrumen</caption>
+<thead><tr><th scope="col">Instrumen</th><th scope="col">Return/th</th><th scope="col">Nilai akhir</th></tr></thead>
+<tbody id="rank-body"></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="mc-judul" aria-live="polite" class="card lav">
+<h2 class="heading-small" id="mc-judul">Monte Carlo: 1.000 kemungkinan masa depan 🎲</h2>
+<p class="muted" id="mc-note">Tiap garis di dunia nyata nggak lurus. Simulasi ini mengacak return bulanan (distribusi log-normal) sebanyak 1.000 kali, lalu menampilkan sebaran hasilnya.</p>
+<div aria-label="Grafik kipas hasil simulasi Monte Carlo persentil 10, 50, dan 90" class="chart" id="mc-chart" role="img"></div>
+<ul class="legend" id="mc-legend"></ul>
+<div class="grid grid-3 hidden margin-top-large" id="mc-stats">
+<article class="card pink stat"><p class="stat-label">Skenario buruk (P10)</p><p class="stat-value" id="mc-p10">-</p></article>
+<article class="card butter stat"><p class="stat-label">Skenario tengah (P50)</p><p class="stat-value" id="mc-p50">-</p></article>
+<article class="card mint stat"><p class="stat-label">Skenario bagus (P90)</p><p class="stat-value" id="mc-p90">-</p></article>
+</div>
+<p class="callout hidden margin-top-large" id="mc-prob"></p>
+</section>
+<p class="callout"><strong>Catatan asumsi:</strong> return dan volatilitas tiap instrumen adalah angka ilustrasi untuk belajar, bukan data resmi atau janji hasil. Kinerja masa lalu tidak menjamin masa depan.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<section aria-labelledby="f1">
+<h3 id="f1">Kelak 🌱</h3>
+<p class="muted">Teman nabung, investasi, dan nyiapin dana pensiun buat mahasiswa &amp; pekerja muda.</p>
+</section>
+<nav aria-label="Navigasi footer">
+<h3>Jelajah</h3>
+<ul>
+<li><a href="index.html">Beranda</a></li>
+<li><a href="pensiun.html">Dana Pensiun</a></li>
+<li><a href="investasi.html">Simulasi Investasi</a></li>
+<li><a href="portofolio.html">Portofolio</a></li>
+<li><a href="belajar.html">Belajar</a></li>
+<li><a href="tentang.html">Tentang</a></li>
+</ul>
+</nav>
+<section aria-labelledby="f3">
+<h3 id="f3">Info proyek</h3>
+<p class="muted">Proyek Akhir Pemrograman Website · Statistika · Kelompok 5. Dibuat dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+</section>
+</div>
+<p class="footer-note">⚠️ Semua angka di Kelak adalah simulasi edukatif berbasis asumsi, bukan nasihat keuangan atau jaminan hasil. Data kamu tersimpan hanya di browser (localStorage).</p>
+</div>
+</footer>
+<div aria-live="polite" class="toast-wrap" id="toast-wrap" role="status"></div>
+</body>
+</html>
